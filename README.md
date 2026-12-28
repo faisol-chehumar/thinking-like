@@ -2,30 +2,40 @@
 
 <p align="center"><strong>Who would you sit down with for coffee?</strong></p>
 
+**Thinking Like helps you talk through a decision in the AI agent you already use.** Bring a question as simple as “Should I build this?” and explore it with a companion inspired by Charlie Munger, Steve Jobs, or Paul Graham.
+
+One companion might ask who’s already doing the work by hand. Another might ask which part you could leave out. You can try both perspectives without explaining your situation twice.
+
+Thinking Like is a set of *skills* (instructions for agents like Claude Code, Codex, and Freehand). There’s no separate app to open.
+
 <p align="center">
   <a href="#quick-start">Quick start</a> ·
+  <a href="#how-it-works">See it in action</a> ·
   <a href="#choose-a-companion">Meet the companions</a> ·
-  <a href="#practice-a-decision">Practice</a> ·
-  <a href="#compare-perspectives">Roundtable</a> ·
-  <a href="#update-a-companion">Bring a source</a> ·
-  <a href="#create-a-companion">Create a companion</a>
+  <a href="#create-a-companion">Create your own</a>
 </p>
 
-Thinking Like lets you talk through a decision with your AI agent using someone else’s way of thinking. Start with one of three examples: **Charlie Munger** on incentives, **Steve Jobs** on product design, or **Paul Graham** on finding early users.
+## What would help you right now?
 
-Bring a half-formed idea, push back on the answer, or [invite two companions to compare notes](#compare-perspectives). Have someone else in mind? [Create your own companion](#create-a-companion) from their public work.
+| If you’re thinking… | Try | What you get |
+|---|---|---|
+| “I need a second opinion.” | [Conversation](#choose-a-companion) | A companion offers a view, challenges an assumption, and helps you decide what to check next. |
+| “I want to get better at making these calls myself.” | [Practice](#practice-a-decision) | You make the first call, explain why, then try your reasoning on a different problem. |
+| “I can see both sides.” | [Roundtable](#compare-perspectives) | Two to four companions compare approaches and help you find the evidence that would settle the question. |
 
-## See it in action
+## How it works
+
+Start with the question on your mind. Here’s a fictional conversation about a café chain:
 
 ```text
-/thinking-like I’m Warren Buffett. Charlie, a café chain we like is down 40%. Interested?
+/thinking-like Charlie, the stock of a café chain I like is down 40%. Is it a bargain?
 ```
 
 ![A Shiba points at a falling stock chart. A calico asks what a new shop earns. They decide to check the last three.](docs/images/how-it-works.svg)
 
-> **Charlie** — Interested enough to look. But yesterday’s price could have been ridiculous. What does a new shop earn on the money it takes to open one?
+> **Charlie** — Yesterday’s price could have been ridiculous. What does a new shop earn on the money it takes to open one?
 >
-> **You** — Each one cost a million to open. The original shops earn $200,000 a year. The last three earn $50,000 each.
+> **You** — Each costs a million to open. The original shops earn $200,000 a year. The last three earn $50,000 each.
 >
 > **Charlie** — Now we’ve got two businesses hiding under one sign. The old shops earn 20% on that money. The new ones earn 5%. How long have those three been open?
 >
@@ -33,51 +43,127 @@ Bring a half-formed idea, push back on the answer, or [invite two companions to 
 >
 > **Charlie** — Well, opening another shop makes perfect sense for the CEO. I’d want to see what we’d be buying if they never opened another one.
 
-## How it works
+You came in asking about a falling price. Now you have a question you can investigate: **Would opening another café still make sense without the bonus?**
 
-A *skill* is a set of instructions your agent can follow. Each companion has a profile built from public work. In the café example, Charlie starts with what the business earns, then notices who gets paid to expand. If you change the subject to your own bonus at work, you’re still talking with Charlie.
-
-The conversation above is fictional. The companions draw on documented ways of thinking; they don’t know anyone’s private views. Ask **“Where did that come from?”** to see the source and how the agent applied it.
+Each companion draws on patterns in someone’s public writing, interviews, and decisions. The replies are original, not quotes or claims about what the person would say. Ask **“Where did that come from?”** to see the source and how your agent applied it.
 
 ## Quick start
 
-Use **Claude Code, Codex, Antigravity, Freehand, Grok Build**, or another [compatible agent](#agent-compatibility) with local file access.
+You’ll need [Node.js](https://nodejs.org/) for the install command and a [compatible AI agent](#agent-compatibility) that can read local files, such as Claude Code, Codex, or Freehand.
 
-**1. Install in your project.** With [Node.js](https://nodejs.org/) installed, open a terminal in your project folder and run:
+**1. Install the skills.** Open a terminal in the project folder where you want to use them:
 
 ```sh
 npx skills add faisol-chehumar/thinking-like --project --agent universal claude-code --skill '*'
 ```
 
-Review the installation, then reopen your agent in that folder. Use `/thinking-like` to choose a companion, `/roundtable` to compare perspectives, or `/distill` to create your own. You don’t need Claude Code installed.
+Review the installation, then reopen your agent in that folder. You don’t need Claude Code installed to use another agent.
 
-**Already cloned this repo?** Try opening it directly in your agent. If the skills don’t appear, use the installation command above in a separate project.
-
-**2. Start a conversation.** Name someone or let the agent suggest a companion. In Codex, start with `$thinking-like` instead of `/thinking-like`.
+**2. Ask a question in chat.** Leave out the name if you’d like help choosing a companion. In Codex, use `$thinking-like` instead of `/thinking-like`.
 
 ```text
 /thinking-like We have 500 signups, but only five people keep using our app. What should we do?
 ```
 
-**3. Tell them what matters to you.** For example: “All five use it to send their clients a weekly report.” Now you can explore what keeps those five coming back.
+**3. Add a detail.** For example: “All five use it to send their clients a weekly report.” Now you can explore what makes that report worth coming back for.
 
 > [!TIP]
-> You control the pace. Say **“Give me your assessment now”** to stop the questions, **“Switch to Jobs”** to keep the facts but try another approach, or **“Summarize what changed”** to get a recap you can save.
+> You set the pace. Say **“Give me your assessment now”** to skip the questions, **“Switch to Jobs”** to keep the facts but try a different approach, or **“Summarize what changed”** for a recap you can save.
+
+**Already cloned this repo?** Try opening it directly in your agent. If the skills don’t appear, use the installation command above in a separate project.
 
 <details>
 <summary>Prefer a smaller install?</summary>
 
 Run `npx skills add faisol-chehumar/thinking-like` to choose agents and skills interactively. For Freehand, use the project-level Universal target.
 
-- **One companion:** Install just its `think-like-*` skill and invoke it directly.
+- **One companion:** Install just its `think-like-*` skill and use it directly, for example `/think-like-jobs Help me simplify signup.`
 - **Automatic selection:** Install [thinking-like](skills/thinking-like/SKILL.md) alongside one or more companions.
 - **Group discussion:** Install [roundtable](skills/roundtable/SKILL.md) alongside at least two companions.
 
 </details>
 
+## Choose a companion
+
+You can talk about work, a side project, or an everyday decision. Here’s a starting point for each companion. Click a name to see the methods and sources behind it.
+
+| Companion | Good for | Try this in chat |
+|---|---|---|
+| [Charlie Munger](skills/think-like-munger/profile.json) | Spotting unintended consequences | `/thinking-like Charlie, should I pay my daughter for every book she finishes?` |
+| [Steve Jobs](skills/think-like-jobs/profile.json) | Simplifying something without losing what people love | `/thinking-like Jobs, our signup takes six steps. Which could we cut?` |
+| [Paul Graham](skills/think-like-graham/profile.json) | Finding out whether people really want an idea | `/thinking-like Graham, friends love my app idea. How can I test it before I build it?` |
+
+Not sure where to start? Try `/thinking-like Charlie` or ask `/thinking-like Who is available?` to see your full list. You can also bring a proposal:
+
+```text
+/thinking-like Jobs, read @design.md and challenge our signup flow.
+```
+
+If your agent can’t open the file, paste the relevant passage into chat.
+
+## Practice a decision
+
+In a normal conversation, your companion offers a view first. Add `--practice` when you want to **try the reasoning yourself before hearing advice**. It works with `/thinking-like` or any solo companion.
+
+```text
+/thinking-like Charlie --practice Should I pay my daughter for every book she finishes?
+```
+
+> **Charlie** — What would you do today, and why?
+>
+> **You** — I’d try it. I want her to spend more time reading.
+>
+> **Charlie** — If she wanted to earn the most money in an hour, which books would she pick?
+>
+> **You** — The shortest ones. She could finish more books and spend less time reading.
+
+From there, you decide how to check your concern and whether to change your plan. Then you put the lesson into your own words. You might ask, **“Could someone earn more of the reward while doing less of what I care about?”**
+
+Next, your companion might ask how you’d reward a support team for closing tickets. You try the new case, then get feedback and a next step for your original decision. The goal is to remember that question the next time you’re setting a target, even when you’re on your own.
+
+Practice lasts one decision. Say **“Stop practice”** to return to conversation or **“Give me your assessment now”** to get advice right away.
+
+## Compare perspectives
+
+Three customers ask for custom dashboards. Should you build a dashboard designer, or would one good report do the job?
+
+```text
+/roundtable graham jobs: Three customers want custom dashboards. What should we build?
+```
+
+![Graham asks who makes reports by hand. Jobs asks whether one view could work for all three customers.](docs/images/roundtable.svg)
+
+You can name two to four companions or let `/roundtable` choose. One facilitator asks one question at a time. Here, that might be **“Can you show me the last report each customer built?”**
+
+If the reports look alike, try a single shared view first. If each customer spends hours combining different data, test a customizable prototype with them.
+
+Ask for a summary to get a recommendation, what’s still in dispute, and what evidence would change the decision.
+
+## Create a companion
+
+Have someone else in mind? [Distill](skills/distill/SKILL.md) researches a person’s public work and turns their recurring ways of solving problems into a companion you can talk to.
+
+```text
+/distill Ada Lovelace --focus analogies
+```
+
+Give Distill a name and an optional focus. If it needs more evidence, it’ll ask you for sources. You’ll need Blood 0.0.25 only to create or update a companion. Chat, Practice, and Roundtable work without it.
+
+## Update a companion
+
+Found an interview that changes how you read Charlie? Share it in chat to discuss it. That alone won’t change the companion. To propose a lasting [update](skills/distill/update.md), use:
+
+```text
+/distill Charlie Munger --update @interview.txt
+```
+
+You can also share an article URL or paste a book excerpt with the edition, chapter, page, and publisher link. If the agent can’t read the source, it’ll ask for the relevant passage.
+
+Distill shows the evidence, proposed edits, and a sample reply before asking for approval. One interview can refine an existing idea. A new method needs two distinct works, including a primary source. Only the approved local profile changes. Keep a copy under version control if you plan to reinstall.
+
 ## Agent compatibility
 
-The examples below use slash commands. Use the same skill names with your agent’s own controls.
+The examples in this guide use slash commands. Use the same skill names with your agent’s own controls.
 
 | Agent | How to start |
 |---|---|
@@ -94,86 +180,10 @@ The examples below use slash commands. Use the same skill names with your agent�
 Read .agents/skills/thinking-like/SKILL.md and follow it for this decision: Should we simplify onboarding before adding more features?
 ```
 
-## Choose a companion
-
-Try `/thinking-like Charlie` to start with just a name, or ask `/thinking-like Who is available?` to see all installed companions, including any you’ve created. These are starting points, not topic limits. Each name links to the methods, sources, and limits behind the conversation.
-
-| When you want to… | Companion | Try this in chat |
-|---|---|---|
-| Spot unintended incentives | [Charlie Munger](skills/think-like-munger/profile.json) | `/think-like-munger What might go wrong if we reward support agents for closing tickets quickly?` |
-| Cut scope without hurting users | [Steve Jobs](skills/think-like-jobs/profile.json) | `/think-like-jobs We have six onboarding steps. What can we cut before launch?` |
-| Test whether customers need a product | [Paul Graham](skills/think-like-graham/profile.json) | `/think-like-graham We have 500 signups but no paying users. Who should we talk to first?` |
-
-**Already have a proposal?** Reference it in your prompt, or paste the relevant passage if your agent can’t access the file.
-
-```text
-/thinking-like jobs Read @design.md and challenge our onboarding flow.
-```
-
-## Practice a decision
-
-Add `--practice` to take the first turn at reasoning through a decision. Use it with `/thinking-like` or directly with any solo companion.
-
-```text
-/thinking-like Charlie --practice Should we reward engineers for the number of PRs they merge?
-```
-
-> **Charlie** — What would you do if you had to decide today, and why?
->
-> **You** — I'd reward it. More merged PRs should mean we ship more.
->
-> **Charlie** — How could I double my count this month without shipping anything extra?
-
-You work out how to check your assumption, then defend or revise your decision. You put the lesson into a question you'd ask yourself next time. The companion gives you a different situation to try it on, then offers feedback and a next step for your original decision.
-
-Practice lasts one decision. Say “stop practice” to return to a normal conversation or “give me your assessment now” to skip straight to advice. Nothing is saved by the skill.
-
-**Try it without help later.** Before opening a chat about a new decision, write down what you'd do, why and what evidence would change your mind. Did you think to ask your question without a reminder?
-
-## Compare perspectives
-
-Use `/roundtable` when two approaches look reasonable and you need to know **what evidence would change the decision**. Name two to four installed companions, or just describe the problem and let the facilitator choose.
-
-```text
-/roundtable graham jobs: Three customers want custom dashboards. Should we add a dashboard builder?
-```
-
-![Graham asks who makes reports by hand. Jobs asks whether one view could work for all three customers.](docs/images/roundtable.svg)
-
-The facilitator asks one question at a time. In this example, the most useful question might be **“Can you show me the last report each customer built?”**
-
-If all three reports look alike, try a single shared view first. If each customer spends hours combining different data, test a customizable prototype with them.
-
-Ask for a summary to get a recommendation, what’s still in dispute, and what evidence would change the decision.
-
-## Update a companion
-
-Found an interview that changes how you read Charlie? Share a link or a passage in chat. Your companion can discuss it right away. **That alone won’t change the profile.**
-
-To propose a lasting update, use [Distill](skills/distill/update.md) with the source. Saving a profile requires Blood 0.0.25; chatting doesn’t.
-
-```text
-/distill Charlie Munger --update @interview.txt
-```
-
-You can also give it an article URL or paste a book excerpt with the edition, chapter, page and publisher link. If the agent can’t read the source, it’ll ask for the relevant passage.
-
-Distill shows the evidence, proposed edits and a sample reply before asking you to approve. One interview can refine an existing idea. A new method needs two distinct works, including a primary source. Only the approved local profile changes. Keep your copy under version control if you plan to reinstall.
-
 ## Privacy and limits
 
-- Discussions stay in the current chat. Profile updates save reasoning and citations, not your conversation. Your agent’s own retention settings still apply.
-- The profiles interpret public evidence. You can inspect the [case comparisons and conversation checks](evals/README.md) to see where each method helps and what it can’t establish.
-
-## Create a companion
-
-Want to talk with someone else? Use [Distill](skills/distill/SKILL.md) to research a person and build a portable skill.
-
-```text
-/distill Ada Lovelace --focus analogies
-```
-
-Give Distill a name and an optional focus. It looks for examples of how that person approached problems and turns them into questions you can use in your own decisions. If it needs more evidence, it will ask you for sources.
+- Conversations run in English. The skills don’t save your discussions, history, or preferences. Your AI agent’s own chat retention settings still apply.
+- A companion can miss context or misinterpret a source. Ask for the evidence and check it before acting. Explore the [example decisions and conversation checks](evals/README.md).
 
 ## A note from the creator
 
