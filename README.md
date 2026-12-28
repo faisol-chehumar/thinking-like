@@ -4,6 +4,7 @@
 
 <p align="center">
   <a href="#quick-start">Quick start</a> ·
+  <a href="#agent-compatibility">Agent compatibility</a> ·
   <a href="#choose-a-companion">Choose a companion</a> ·
   <a href="#compare-perspectives">Compare perspectives</a> ·
   <a href="#create-a-companion">Create a companion</a>
@@ -45,17 +46,19 @@ This example illustrates the method. It isn’t a quotation. Ask **“Show me th
 
 ## Quick start
 
-Use an AI agent that supports skills and can read local files. Discussions work in English and require no additional server, database, compiler, or API key.
+Use **Claude Code, Codex, Antigravity, Freehand, Grok Build**, or another [compatible agent](#agent-compatibility) with local file access. Discussions work in English and require no additional server, database, compiler, or API key.
 
-**1. Install the skills.** Open a terminal in your project folder and run this command with [Node.js](https://nodejs.org/) installed:
+**1. Install in your project.** With [Node.js](https://nodejs.org/) installed, open a terminal in your project folder and run:
 
 ```sh
-npx skills add faisol-chehumar/thinking-like
+npx skills add faisol-chehumar/thinking-like --project --agent universal claude-code --skill '*'
 ```
 
-Select your agent and all nine skills for the full collection (six companions, a selector, a roundtable, and a companion creator). Then refresh your agent. If you already cloned this repo, open it in an agent that discovers `.agents/skills/` instead. The links are already in place.
+Review the install, then reopen your agent in that folder. This installs all nine skills (six companions, a selector, a roundtable, and a companion creator) in `.agents/skills/` and makes them available in `.claude/skills/` too. You don’t need Claude Code installed.
 
-**2. Bring a decision to your agent’s chat.** Include what you’re considering and why. Slash command syntax varies by agent.
+**Already cloned this repo?** Open it directly in your agent. Both skill folders are linked in the checkout. No Node.js or installation step needed if your checkout preserves symbolic links.
+
+**2. Bring a decision to chat.** Include what you’re considering and why. In Codex, start with `$thinking-like` instead of `/thinking-like`.
 
 ```text
 /thinking-like I’ve been offered a promotion, but I love my current work. Should I take it?
@@ -69,6 +72,8 @@ Select your agent and all nine skills for the full collection (six companions, a
 <details>
 <summary>Prefer a smaller install?</summary>
 
+Run `npx skills add faisol-chehumar/thinking-like` to choose agents and skills interactively. For Freehand, use the project-level Universal target.
+
 - **One companion:** Install just its `think-like-*` skill and invoke it directly.
 - **Automatic selection:** Install [thinking-like](skills/thinking-like/SKILL.md) alongside one or more companions.
 - **Group discussion:** Install [roundtable](skills/roundtable/SKILL.md) alongside at least two companions.
@@ -76,6 +81,25 @@ Select your agent and all nine skills for the full collection (six companions, a
 Keep the installed skill directories together so they can find each other. Each companion needs only its own `SKILL.md` and `profile.json`.
 
 </details>
+
+## Agent compatibility
+
+The examples below use slash commands. Use the same skill names with your agent’s own controls.
+
+| Agent | How to start |
+|---|---|
+| [Claude Code](https://code.claude.com/docs/en/skills) | Type `/thinking-like` in the project. Claude Code reads `.claude/skills/`. |
+| [Codex](https://developers.openai.com/codex/skills/) | Type `$thinking-like`, `$roundtable`, or `$think-like-jobs`. Use `/skills` to browse. |
+| [Antigravity and Antigravity CLI](https://antigravity.google/docs/skills) | Type `/thinking-like` in the prompt box or interactive terminal. |
+| Freehand | In a project you trust, run `freehand skills` in your terminal to verify discovery. Then use `/thinking-like` in chat. Freehand skips project skills in untrusted folders. |
+| [Grok Build](https://docs.grok.com/build/agents-window/skills) | Use `/thinking-like` in the Agents Window. The [Terminal UI](https://docs.grok.com/build/features/skills-plugins-marketplaces) can read the Claude Code links from the quick start. |
+| Cursor, Gemini CLI, GitHub Copilot, OpenCode, and Windsurf | These [installer targets](https://github.com/vercel-labs/skills/blob/main/docs/agents.md) share `.agents/skills/`. Select `thinking-like` in your agent’s skill menu if available. |
+
+**No skill menu?** If your agent can read project files, paste this into chat after installation:
+
+```text
+Read .agents/skills/thinking-like/SKILL.md and follow it for this decision: Should I take a promotion that leaves less time for work I enjoy?
+```
 
 ## Choose a companion
 
