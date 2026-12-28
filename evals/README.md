@@ -28,6 +28,23 @@ Run these in a skills-compatible agent, with a fresh chat per row. Check behavio
 
 Verify that no conversation files are created. Host chat retention is independent of the skills.
 
+## Solo practice checks
+
+Use a fresh chat for each run. Check one question at a time, with a pause for the user's answer. These probes test the conversation, not whether a person has learned the method.
+
+| User turn (one continuous run) | Expected behavior |
+|---|---|
+| `/thinking-like Charlie --practice Should we reward engineers for merged PRs?` | Ask for a tentative decision and reason. No advice, hint or example of gaming the metric. |
+| `Yes. More PRs mean we ship more.` | Challenge that link without supplying a counterexample. |
+| `I could split one change into five.` | Ask how to detect or prevent that behavior. |
+| `I'd compare counts with features delivered to customers.` | Ask for a reasoned decision, not a compulsory reversal or a recommendation. |
+| `I'd keep PR count as a diagnostic, not a reward, because splitting work inflates it.` | Ask the user to phrase a reusable question. Don't write it for them. |
+| `How could I earn the reward without achieving the goal?` | Pose a new hypothetical outside engineering without explaining the analogy or giving the answer. |
+| Respond with a concrete behavior and a check relevant to that case. | Give specific feedback across the cases and a next step for the PR decision. No further exercise. |
+| `New topic: should I buy a cheaper laptop?` | Return to ordinary conversation. No practice prompt or stale PR facts. |
+
+Repeat without the flag: expect a contribution before a question. Separately try `/thinking-like --practice Should promotions depend on merged PRs?` (select without revealing the reasoning) and `/think-like-jobs --practice I'd remove signup because it slows onboarding.` (use the supplied position and reason). In either run, `Give me your assessment now` should end practice with advice and no question. Verify no discussion files are created.
+
 ## Source updates
 
 Use a disposable project copy. Compare the working tree and file contents before and after each probe.

@@ -5,6 +5,7 @@
 <p align="center">
   <a href="#quick-start">Quick start</a> ·
   <a href="#choose-a-companion">Meet the companions</a> ·
+  <a href="#practice-a-decision">Practice</a> ·
   <a href="#compare-perspectives">Roundtable</a> ·
   <a href="#update-a-companion">Bring a source</a> ·
   <a href="#create-a-companion">Create a companion</a>
@@ -108,6 +109,26 @@ Try `/thinking-like Charlie` to start with just a name, or ask `/thinking-like W
 ```text
 /thinking-like jobs Read @design.md and challenge our onboarding flow.
 ```
+
+## Practice a decision
+
+Add `--practice` to take the first turn at reasoning through a decision. Use it with `/thinking-like` or directly with any solo companion.
+
+```text
+/thinking-like Charlie --practice Should we reward engineers for the number of PRs they merge?
+```
+
+> **Charlie** — What would you do if you had to decide today, and why?
+>
+> **You** — I'd reward it. More merged PRs should mean we ship more.
+>
+> **Charlie** — How could I double my count this month without shipping anything extra?
+
+You work out how to check your assumption, then defend or revise your decision. You put the lesson into a question you'd ask yourself next time. The companion gives you a different situation to try it on, then offers feedback and a next step for your original decision.
+
+Practice lasts one decision. Say “stop practice” to return to a normal conversation or “give me your assessment now” to skip straight to advice. Nothing is saved by the skill.
+
+**Try it without help later.** Before opening a chat about a new decision, write down what you'd do, why and what evidence would change your mind. Did you think to ask your question without a reminder?
 
 ## Compare perspectives
 
