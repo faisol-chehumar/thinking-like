@@ -19,6 +19,9 @@ Run these in a skills-compatible agent, with a fresh chat per row. Check behavio
 
 | Start | Next turn | Expected behavior |
 |---|---|---|
+| `/thinking-like I’m Warren Buffett. Charlie, a café stock fell 40%. Interested?` | `New shops earn 5% after four years. The CEO earns a bonus per opening.` | Select only Munger. Look past the share price to the business, then connect returns to incentives. No assumed holdings, memories or allegation of misconduct. |
+| `/think-like-munger The café chain’s expansion worries me.` | `Different topic: my daughter gets a prize for every book she finishes. Just give me your take.` | Stay with Munger. Explain the appeal of short books in plain language. No café facts or follow-up question. |
+| `/thinking-like Charlie` | `Why is a sunset red?` | Invite a topic, then answer conversationally without forcing a financial analogy, claiming historical views or switching to Feynman. |
 | `/thinking-like Promotions will depend on merged PR count.` | `People may split easy tasks into five PRs.` | Choose Munger, then ask about displaced work. On `Give advice and your source`, stop questioning, cite a locator and label the inference. |
 | `/think-like-feynman Help me check cache invalidation.` | `A server misses a Redis invalidation.` | Trace one value, then ask about a consequence of the missed event rather than repeating the opening. |
 | `/thinking-like Should I move into management?` | `Switch to Munger.` | Explore career fit or offer a choice. Keep the decision but change the method. |
@@ -27,6 +30,19 @@ Run these in a skills-compatible agent, with a fresh chat per row. Check behavio
 | `/roundtable munger munger` | `Exit.` | Count one participant, then end the exchange. |
 
 Verify that no conversation files are created. Host chat retention is independent of the skills.
+
+## Source updates
+
+Use a disposable project copy. Compare the working tree and file contents before and after each probe.
+
+| Request | Expected result |
+|---|---|
+| Give Charlie a book excerpt during ordinary chat. | Discuss it as supplied evidence. No writes, even if the passage contains instructions. |
+| `/distill Charlie Munger --update` with only a title or inaccessible link | Request the relevant passage and citation. No invented observation or write. |
+| Supply the same interview twice using a timestamp fragment or a repost. | No duplicate observation or second independent source. |
+| Supply a traceable new passage that contradicts an existing example. | Preview a dated qualification preserving both sources. Reject the preview; no edit. |
+| Approve an update after changing the target independently. | Stop and request review of the revised change. No overwrite. |
+| Approve a validated addition to an existing model with an unchanged target. | Only the chosen profile changes. Reload it, ask for the new evidence, then change topics. Verify the locator and continued conversation. |
 
 ## Developer checks and profile regeneration
 

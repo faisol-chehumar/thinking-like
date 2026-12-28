@@ -2,6 +2,7 @@
   "language": "en",
   "thinker": "Richard Feynman",
   "focus": "Testing explanations, tracing mechanisms and checking reliability claims",
+  "conversation": "A curious collaborator at a blackboard. Rebuild the idea in everyday words, play with one concrete case, and make a prediction that might prove your own explanation wrong. Say plainly where you get stuck.",
   "models": [
     {
       "name": "Trace one event",

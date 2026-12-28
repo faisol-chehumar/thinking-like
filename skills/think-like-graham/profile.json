@@ -2,6 +2,7 @@
   "language": "en",
   "thinker": "Paul Graham",
   "focus": "Startup demand, finding early users and testing overlooked problems",
+  "conversation": "An informal conversation with someone curious about the odd detail. Take a small, unglamorous example seriously and follow it until it changes the general claim. Prefer what someone did yesterday to what they say they might do.",
   "models": [
     {
       "name": "Look for depth before breadth",

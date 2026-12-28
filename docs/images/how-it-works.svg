@@ -1,39 +1,121 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="248" viewBox="0 0 840 248" role="img" aria-labelledby="title desc">
-  <title id="title">From a decision to a small experiment</title>
-  <desc id="desc">Start with a promotion offer. Ask what the new job would be like each day. Try leading one project before deciding.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="960" height="278" viewBox="0 0 960 278" role="img" aria-labelledby="title desc">
+  <title id="title">A conversation about a café chain</title>
+  <desc id="desc">The café stock is down 40%! What does a new shop earn? Let’s check the last three.</desc>
   <defs>
-    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
-      <circle cx="8" cy="8" r="1" fill="#d8e6ff" opacity=".13"/>
+    <pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="2" fill="#fff9e9"/>
     </pattern>
+    <g id="bubble">
+      <path fill="#fffdf5" d="M-42 88C-210 78-143-8 0 4S178 94 2 90L-36 109L-21 89Z"/>
+    </g>
+    <g id="lines" stroke-width="6" stroke="#df563c">
+      <path d="M-7-24l3 13m-24-1 13 9m-15 12 11-2"/>
+    </g>
+    <path id="spark" fill="#ffce46" stroke-width="3" d="M0-16Q1-2 12 0Q1 2 0 16Q-1 2-12 0Q-1-2 0-16Z"/>
+    <g id="paw">
+      <path fill="#fff9e9" d="M-25 4C-25-24 25-24 25 4Q25 17 14 15Q7 20 0 16Q-10 20-15 15Q-25 16-25 4Z"/>
+      <path stroke-width="3" d="M-9 15l1-6m16 1 1 5"/>
+    </g>
+    <g id="mini-shop">
+      <path fill="#fff5cd" d="M-53-54H53V0H-53Z"/>
+      <path fill="#60baa9" d="M-43-37H0v23h-43zM13 0v-37h28V0Z"/>
+      <path d="M-30-32l-6 7m18-7-10 12m50-10 11 0" stroke="#fffaea" stroke-width="3"/>
+      <path fill="#fff5ce" d="M-58-63l9-21h98l9 21v8q-9 12-23 1q-11 12-23 0q-12 12-24 0q-11 12-23 0q-11 11-23 0Z"/>
+      <path fill="#ff785e" d="M-12-54l2-30h20l2 30q-12 12-24 0Zm-46-9 9-21h20l-6 30q-12 10-23 0Zm116 0-9-21h-20l6 30q12 10 23 0Z"/>
+      <path d="M-61 0H61"/>
+    </g>
+    <g id="shiba">
+      <path fill="#f8a54d" d="M-82-16Q-87-95-66-95Q-54-96-27-68Q-4-74 26-68Q53-98 67-95Q85-93 82-16C118 51 62 75 0 75S-116 50-82-16Z"/>
+      <path fill="#ffcb99" stroke="none" d="M-71-31Q-73-98-40-64Q-60-57-71-31M71-31Q73-98 40-64Q61-55 71-31"/>
+      <path stroke="#bc633d" stroke-width="3" d="M-71-49q0-17 4-26m138 26q0-17-4-26"/>
+      <path fill="#fff9e9" stroke="none" d="M-89 9Q-63 11-49 22Q-35 30-26 13C-13-5 13-5 26 13Q35 30 49 22Q64 11 89 9C98 55 46 73 0 73S-98 55-89 9"/>
+      <path fill="#fff1cf" stroke="none" d="M-46-31c-2-10 20-13 20-2s-19 11-20 2M46-31c2-10-20-13-20-2s19 11 20 2"/>
+      <g fill="#ff917a" stroke="none">
+        <ellipse cx="-58" cy="17" rx="14" ry="8"/><ellipse cx="58" cy="17" rx="14" ry="8"/>
+      </g>
+      <path stroke-width="2" stroke="#c6593f" d="M-62 15l-2 5m10-5-2 5m111-5-2 5m10-5-2 5"/>
+      <path fill="#412e2c" d="M-9 13C-9 7 9 7 9 13Q0 26-9 13Z"/>
+    </g>
+    <g id="calico">
+      <path fill="#fff9eb" d="M-82-17Q-83-84-72-90Q-62-96-25-66Q1-71 23-66Q62-96 73-90Q84-82 82-17C119 55 48 75 0 75S-119 55-82-17Z"/>
+      <path fill="#f6a445" stroke="none" d="M-80-16Q-81-83-71-88Q-61-94-26-64L-6-66Q-11-25-84-6Z"/>
+      <path fill="#5a5051" stroke="none" d="M80-16Q82-81 72-88Q63-93 24-64L12-65Q6-24 84-6Z"/>
+      <path fill="#ffad93" stroke="none" d="M-70-39Q-71-74-66-75L-43-59Q-61-53-70-39M70-39Q71-74 66-75L43-59Q61-53 70-39"/>
+      <path d="M-77 18l-23-3m24 14-21 6m174-17 23-3M76 29l21 6" stroke-width="3.5"/>
+      <g fill="#ffac95" stroke="none">
+        <ellipse cx="-52" cy="25" rx="14" ry="8"/><ellipse cx="52" cy="25" rx="14" ry="8"/>
+      </g>
+      <path stroke-width="2" stroke="#db705c" d="M-56 23l-2 5m10-5-2 5m99-5-2 5m10-5-2 5"/>
+      <circle cx="-37" cy="0" r="26"/><circle cx="37" cy="0" r="26"/>
+      <path d="M-11-1q11-8 22 0M-64-3l-15-4m143 4 15-4"/>
+      <path fill="#79403a" stroke-width="2.5" d="M-5 13C-5 10 5 10 5 13Q0 20-5 13Z"/>
+    </g>
   </defs>
-  <rect width="840" height="248" rx="20" fill="#142238"/>
-  <rect width="840" height="126" rx="20" fill="url(#dots)"/>
-  <g fill="none" stroke="#98abc9" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5">
-    <path d="M204 75 Q280 30 356 75 M484 75 Q560 120 636 75" stroke-dasharray="2 8"/>
-    <path d="m342 77 14-2-5-13 M622 73l14 2-5 13"/>
-  </g>
-  <circle cx="140" cy="74" r="48" fill="#84e1cb"/>
-  <circle cx="420" cy="74" r="48" fill="#c3b3ff"/>
-  <circle cx="700" cy="74" r="48" fill="#ffca80"/>
-  <g stroke="#142238" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M123 52h34q10 0 10 10v19q0 10-10 10h-16l-15 11V91h-3q-10 0-10-10V62q0-10 10-10Z" fill="#f9fffc"/>
-    <path d="M126 66h28m-28 11h17"/>
-    <path d="m429 83 17 17" stroke-width="7"/>
-    <circle cx="413" cy="67" r="21" fill="#faf8ff"/>
-    <path d="M403 67h20m-10-10v20"/>
-    <circle cx="413" cy="67" r="5" fill="#c3b3ff"/>
-    <path d="M673 97h54m-43 0V48m0 5c14-11 26 10 42-1v24c-16 11-28-10-42 1Z" fill="#fff9ec"/>
-  </g>
-  <g font-family="Arial, sans-serif" text-anchor="middle">
-    <g font-size="22" font-weight="bold">
-      <text x="140" y="157" fill="#84e1cb">Bring a decision</text>
-      <text x="420" y="157" fill="#c3b3ff">Look closer</text>
-      <text x="700" y="157" fill="#ffca80">Try a small step</text>
+  <g fill="none" stroke="#412e2c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="translate(160 0)">
+      <rect x="-153" y="6" width="306" height="265" rx="18" fill="#ffd289"/>
+      <rect x="-151" y="8" width="302" height="261" rx="16" stroke="none" fill="url(#dots)" opacity=".42"/>
+      <path fill="#ecaa6c" d="M-153 238H153V253Q153 271 135 271H-135Q-153 271-153 253Z"/>
+      <use xlink:href="#bubble" transform="translate(0 9) scale(1 1)"/>
     </g>
-    <g font-size="20" fill="#f5f8ff">
-      <text x="140" y="192">Should I take<tspan x="140" dy="25">the promotion?</tspan></text>
-      <text x="420" y="192">Would I enjoy<tspan x="420" dy="25">the day-to-day work?</tspan></text>
-      <text x="700" y="192">Lead one project<tspan x="700" dy="25">before deciding.</tspan></text>
+    <text x="160" y="53" fill="#412e2c" stroke="none" font-family="'Arial Rounded MT Bold', 'Trebuchet MS', 'DejaVu Sans', Arial, sans-serif" font-weight="bold" font-size="24" text-anchor="middle"><tspan x="160" dy="0">The café stock</tspan><tspan x="160" dy="29">is down 40%!</tspan></text>
+    <g transform="translate(480 0)">
+      <rect x="-153" y="6" width="306" height="265" rx="18" fill="#98ded1"/>
+      <rect x="-151" y="8" width="302" height="261" rx="16" stroke="none" fill="url(#dots)" opacity=".42"/>
+      <path fill="#ecaa6c" d="M-153 238H153V253Q153 271 135 271H-135Q-153 271-153 253Z"/>
+      <use xlink:href="#bubble" transform="translate(0 9) scale(-1 1)"/>
     </g>
+    <text x="480" y="53" fill="#412e2c" stroke="none" font-family="'Arial Rounded MT Bold', 'Trebuchet MS', 'DejaVu Sans', Arial, sans-serif" font-weight="bold" font-size="24" text-anchor="middle"><tspan x="480" dy="0">What does a</tspan><tspan x="480" dy="29">new shop earn?</tspan></text>
+    <g transform="translate(800 0)">
+      <rect x="-153" y="6" width="306" height="265" rx="18" fill="#ffb69d"/>
+      <rect x="-151" y="8" width="302" height="261" rx="16" stroke="none" fill="url(#dots)" opacity=".42"/>
+      <path fill="#ecaa6c" d="M-153 238H153V253Q153 271 135 271H-135Q-153 271-153 253Z"/>
+      <use xlink:href="#bubble" transform="translate(0 9) scale(1 1)"/>
+    </g>
+    <text x="800" y="53" fill="#412e2c" stroke="none" font-family="'Arial Rounded MT Bold', 'Trebuchet MS', 'DejaVu Sans', Arial, sans-serif" font-weight="bold" font-size="24" text-anchor="middle"><tspan x="800" dy="0">Let’s check the</tspan><tspan x="800" dy="29">last three.</tspan></text>
+    <g transform="translate(121 182) rotate(-9) scale(0.78 0.78)">
+      <use xlink:href="#shiba"/>
+      <g fill="#382a2a" stroke="none">
+        <ellipse cx="-36" rx="6.8" ry="10"/><ellipse cx="38" rx="6.8" ry="10"/>
+        <path fill="#fff" d="M-35-4a2.3 2.3 0 1 1-4.6 0 2.3 2.3 0 1 1 4.6 0m74 0a2.3 2.3 0 1 1-4.6 0 2.3 2.3 0 1 1 4.6 0"/>
+      </g>
+      <g transform="translate(0 2)"><ellipse cy="33" rx="6" ry="7" fill="#fb8976"/></g>
+    </g>
+    <use xlink:href="#lines" x="47" y="128"/>
+    <g transform="translate(242 203) rotate(8)">
+      <rect x="-47" y="-42" width="94" height="86" rx="6" fill="#fffef2"/>
+      <path d="M-31-27h26m-26 57h62" stroke="#449d92"/>
+      <path d="M-31-9l22 17 11-10 25 19m-1-15 2 16-16 1" stroke="#e14d37" stroke-width="6"/>
+    </g>
+    <use xlink:href="#paw" transform="translate(84 237) scale(.8)"/>
+    <use xlink:href="#paw" transform="translate(190 214) rotate(-32) scale(.8)"/>
+    <use xlink:href="#mini-shop" transform="translate(400 240) scale(.9)"/>
+    <use xlink:href="#spark" x="396" y="139"/>
+    <g transform="translate(540 184) rotate(8) scale(-0.77 0.77)">
+      <use xlink:href="#calico"/>
+      <g fill="#382a2a" stroke="none">
+        <ellipse cx="-36" rx="6.8" ry="10"/><ellipse cx="38" rx="6.8" ry="10"/>
+        <path fill="#fff" d="M-35-4a2.3 2.3 0 1 1-4.6 0 2.3 2.3 0 1 1 4.6 0m74 0a2.3 2.3 0 1 1-4.6 0 2.3 2.3 0 1 1 4.6 0"/>
+      </g>
+      <g transform="translate(0 0)"><path d="M-16 24Q-8 34 0 22Q8 34 16 24"/></g>
+    </g>
+    <use xlink:href="#paw" transform="translate(501 237) scale(.8)"/>
+    <use xlink:href="#paw" transform="translate(575 237) scale(.8)"/>
+    <g transform="translate(761 185) rotate(-7) scale(0.76 0.76)">
+      <use xlink:href="#shiba"/>
+      <path stroke-width="5" d="M-46 3q9-18 18 0m56 0q9-18 18 0"/>
+      <g transform="translate(0 2)"><path fill="#ff9080" d="M-12 29Q0 58 12 29"/><path d="M-16 24Q-8 34 0 22Q8 34 16 24"/></g>
+    </g>
+    <use xlink:href="#spark" x="675" y="163"/>
+    <use xlink:href="#spark" transform="translate(922 126) scale(.8)"/>
+    <g transform="translate(870 211) rotate(8)">
+      <path fill="#52ae9e" d="M-46-49H46V44H-46Z"/>
+      <path d="M-37-40H37V35H-37Z" fill="#fff9eb" stroke-width="3"/>
+      <rect x="-17" y="-54" width="34" height="19" rx="5" fill="#ffce5b"/>
+      <path d="M-3-18h25M-3 1h25M-3 20h25"/>
+      <path d="M-26-19l5 5 9-11M-26 0l5 5 9-11M-26 19l5 5 9-11" stroke="#da5a42"/>
+    </g>
+    <use xlink:href="#paw" transform="translate(731 237) scale(.8)"/>
+    <use xlink:href="#paw" transform="translate(819 224) rotate(-25) scale(.8)"/>
   </g>
 </svg>

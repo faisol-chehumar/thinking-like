@@ -5,6 +5,7 @@ priv struct Profile {
     language: str,
     thinker: str,
     focus: str,
+    conversation: Option<str>,
     models: Vec<Model>,
 }
 
@@ -112,6 +113,9 @@ priv fn check_profile(p: Profile) -> Vec<str> {
     }
     required(mut errors, "thinker", p.thinker)
     required(mut errors, "focus", p.focus)
+    if p.conversation is .Some(habit) {
+        required(mut errors, "conversation", habit)
+    }
     if p.models.is_empty() {
         errors.push("models: include at least one model")
     }
@@ -154,7 +158,7 @@ priv fn valid_slug(slug: str) -> bool {
 
 priv fn render(slug: str, thinker: str, template: str) -> str {
     let name = "think-like-$slug"
-    let description = std.json.encode("Examine a decision using the documented reasoning of $thinker, one question at a time.")
+    let description = std.json.encode("Talk through any topic with a companion based on the documented reasoning of $thinker.")
     "---\nname: $name\ndescription: $description\ndisable-model-invocation: true\n---\n\n$template"
 }
 

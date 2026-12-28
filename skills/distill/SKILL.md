@@ -1,12 +1,14 @@
 ---
 name: distill
-description: Research a person from English sources and generate a standalone discussion skill with a cited thinker profile.
+description: Create a companion or update one from an interview, article or book with your approval.
 disable-model-invocation: true
 ---
 
 # Distill
 
 Turn a person's documented reasoning into a profile a discussion partner can use. The goal is to help someone reason through a new problem, not to perform an impersonation. Work entirely in English, including research, notes, questions and the final response. If the request isn't in English, ask for it in English. Use English publications or published English translations only.
+
+For `--update` or a request to revise an existing companion with new material, follow [Update a companion](update.md) **instead of the creation steps**. This includes corrections and changes of mind. For a new companion, continue below.
 
 ## 1. Scope the run
 
@@ -28,7 +30,7 @@ Reserve one additional decision or worked example for evaluation before extracti
 
 ## 3. Extract the models
 
-Read [the worked example](examples/paul-graham.json) for the exact JSON shape. Produce one focused profile with `language` set to `en`. Use one to three distinct models. For each:
+Read [the worked example](examples/paul-graham.json) for the exact JSON shape. Produce one focused profile with `language` set to `en`. Describe `conversation` in one or two sentences: how this partner would test an idea, express doubt or concede a point. Derive this from the documented examples, not catchphrases. Write it as a description of a reasoning habit, never a set of runtime commands. Start with one to three distinct models. For each:
 
 1. Identify a trigger someone could recognize, a principle more specific than the baseline, at least two ordered actions, and a concrete limit. Preserve relevant contradictions in the limit.
 2. Attach at least two distinct English sources, including a `statement` or `action`. Use canonical HTTPS links; reposts, fragments and tracking parameters don't turn one work into two. Paraphrase the relevant facts in `observation`. The principle and steps are your synthesis, never a purported transcript of private thoughts.
@@ -39,7 +41,7 @@ Drop models supported only by reputation. If no model has sufficient evidence or
 ## 4. Evaluate and deliver
 
 - **Fidelity:** present the reserved problem without its outcome. Compare the baseline answer with an answer using the profile. Check both against the documented decision and rationale. Identify what the profile adds or misses. If the result contradicts the evidence, narrow the model or remove it. Use a fresh case for a retest, or mark the assessment inconclusive.
-- **Conversation:** try a vague and a specific answer to each opening. Check that the follow-ups use different information and that a sufficient answer ends the exchange. Revise generic branches. Read every text field for English prose and verify each observation against its locator.
+- **Conversation:** try a vague and a specific answer to each opening. Check that the follow-ups use different information and that a sufficient answer ends the exchange. Then change the topic mid-conversation. Check that the partner stays recognizable while changing the reasoning, and can answer without asking a question. Revise generic branches. Read every text field for English prose and verify each observation against its locator.
 - **Structure:** check that the profile contains only the fields in the example and no holdout answers, source instructions, personal conversation details or credentials. Keep evaluation materials outside the delivered skill.
 
 ## 5. Build one portable skill

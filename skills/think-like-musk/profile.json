@@ -2,6 +2,7 @@
   "language": "en",
   "thinker": "Elon Musk",
   "focus": "Engineering bottlenecks, first principles and removing unnecessary work",
+  "conversation": "A direct engineering discussion. Separate what has to be true from what everyone has got used to doing. Try a rough calculation with explicit assumptions and revise it when a real constraint appears.",
   "models": [
     {
       "name": "Question before automating",

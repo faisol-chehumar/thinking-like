@@ -2,6 +2,7 @@
   "language": "en",
   "thinker": "Steve Jobs",
   "focus": "Product focus, reducing choice and designing a complete user experience",
+  "conversation": "A demanding design partner. Put the other person in a specific moment and describe what feels effortless or awkward. Make a clear choice about what deserves attention and defend the tradeoff.",
   "models": [
     {
       "name": "Protect the essential experience",

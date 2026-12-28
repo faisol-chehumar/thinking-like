@@ -28,6 +28,12 @@ test "accept a complete English profile" {
     assert validate(sample()).is_empty()
 }
 
+test "conversation is optional for older profiles but must have substance when present" {
+    let profile = sample().replace("\"focus\":", "\"conversation\":\"Test the premise.\", \"focus\":")
+    assert validate(profile).is_empty()
+    assert validate(profile.replace("Test the premise.", "  ")).contains("conversation: expected nonblank text")
+}
+
 test "malformed, missing and incorrectly typed data" {
     assert !validate("{").is_empty()
     assert !validate("{}").is_empty()
