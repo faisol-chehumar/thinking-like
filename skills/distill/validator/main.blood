@@ -1,0 +1,204 @@
+namespace validate
+
+@derive(std.Json)
+priv struct Profile {
+    language: str,
+    thinker: str,
+    focus: str,
+    models: Vec<Model>,
+}
+
+@derive(std.Json)
+priv struct Model {
+    name: str,
+    trigger: str,
+    principle: str,
+    steps: Vec<str>,
+    limit: str,
+    evidence: Vec<Evidence>,
+    dialogue: Dialogue,
+}
+
+@derive(std.Json)
+priv struct Evidence {
+    kind: str,
+    url: str,
+    locator: str,
+    observation: str,
+}
+
+@derive(std.Json)
+priv struct Dialogue {
+    opening: str,
+    if_vague: str,
+    if_specific: str,
+    stop_when: str,
+}
+
+priv fn required(mut errors: Vec<str>, path: str, value: str) {
+    if value.trim().is_empty() {
+        errors.push("$path: expected nonblank text")
+    }
+}
+
+priv fn check_dialogue(mut errors: Vec<str>, path: str, d: Dialogue) {
+    let fields = ["opening", "if_vague", "if_specific"]
+    let questions = [d.opening.trim(), d.if_vague.trim(), d.if_specific.trim()]
+    for i in 0..questions.len() {
+        let text = questions[i]
+        let key = "$path.${fields[i]}"
+        if !text.ends_with("?") || text.len() < 2 || text.split("?").len() != 2 {
+            errors.push("$key: ask one question ending in ?")
+        }
+        for j in 0..i {
+            if text == questions[j] {
+                errors.push("$key: adapt the question to the reply")
+                break
+            }
+        }
+    }
+    required(mut errors, "$path.stop_when", d.stop_when)
+}
+
+// This checks the shape of a source link, not whether it supports the claim.
+priv fn source_url(url: str) -> bool {
+    if !url.starts_with("https://") || url.len() <= 8 {
+        return false
+    }
+    for c in url.chars() {
+        if c <= 32 {
+            return false
+        }
+    }
+    let host = url.split("/")[2]
+    !host.is_empty() && !host.starts_with("#") && !host.starts_with("?")
+}
+
+priv fn check_evidence(mut errors: Vec<str>, path: str, items: Vec<Evidence>) {
+    let sources: Vec<str> = []
+    let primary = false
+    for i in 0..items.len() {
+        let item = items[i]
+        let key = "$path[$i]"
+        required(mut errors, "$key.locator", item.locator)
+        required(mut errors, "$key.observation", item.observation)
+        if item.kind == "statement" || item.kind == "action" {
+            primary = true
+        } else if item.kind != "report" {
+            errors.push("$key.kind: use statement, action or report")
+        }
+        let url = item.url
+        if !source_url(url) {
+            errors.push("$key.url: expected an HTTPS source URL")
+        } else {
+            let base = url.split("#")[0]
+            if !sources.contains(base) {
+                sources.push(base.clone())
+            }
+        }
+    }
+    if sources.len() < 2 {
+        errors.push("$path: cite at least two different sources")
+    }
+    if !primary {
+        errors.push("$path: include a direct statement or documented action")
+    }
+}
+
+priv fn check_profile(p: Profile) -> Vec<str> {
+    let errors: Vec<str> = []
+    if p.language != "en" {
+        errors.push("language: only en is supported")
+    }
+    required(mut errors, "thinker", p.thinker)
+    required(mut errors, "focus", p.focus)
+    if p.models.is_empty() {
+        errors.push("models: include at least one model")
+    }
+    let names: Vec<str> = []
+    for i in 0..p.models.len() {
+        let model = p.models[i]
+        let path = "models[$i]"
+        required(mut errors, "$path.name", model.name)
+        let name = model.name.trim()
+        if names.contains(name) {
+            errors.push("$path.name: duplicate model")
+        }
+        names.push(name)
+        required(mut errors, "$path.trigger", model.trigger)
+        required(mut errors, "$path.principle", model.principle)
+        required(mut errors, "$path.limit", model.limit)
+        if model.steps.len() < 2 {
+            errors.push("$path.steps: give at least two reasoning steps")
+        }
+        for j in 0..model.steps.len() {
+            required(mut errors, "$path.steps[$j]", model.steps[j])
+        }
+        check_evidence(mut errors, "$path.evidence", model.evidence)
+        check_dialogue(mut errors, "$path.dialogue", model.dialogue)
+    }
+    errors
+}
+
+priv fn valid_slug(slug: str) -> bool {
+    if slug.is_empty() || slug.len() > 53 || slug.starts_with("-") || slug.ends_with("-") || slug.contains("--") {
+        return false
+    }
+    for c in slug.chars() {
+        if !(c >= 'a' && c <= 'z' || c >= '0' && c <= '9' || c == '-') {
+            return false
+        }
+    }
+    true
+}
+
+priv fn render(slug: str, thinker: str, template: str) -> str {
+    let name = "think-like-$slug"
+    let description = std.json.encode("Examine a decision using the documented reasoning of $thinker, one question at a time.")
+    "---\nname: $name\ndescription: $description\ndisable-model-invocation: true\n---\n\n$template"
+}
+
+pub fn main() -> u8 needs { std.sys.Env, std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError } {
+    let args = std.os.args()
+    let generate = args.len() == 3 && args[0] == "--render" && valid_slug(args[1])
+    if args.len() != 1 && !generate {
+        std.sys.Stdio.eprintln("Usage: validate [--render <lowercase-slug>] <profile.json>")
+        return 2
+    }
+    let path = args[args.len() - 1]
+    let text = std.sys.Fs.read_text(path) catch {
+        std.sys.IoError { .. } => {
+            std.sys.Stdio.eprintln("Cannot read $path")
+            return 2
+        },
+        std.Malformed { .. } => {
+            std.sys.Stdio.eprintln("Expected UTF-8 text")
+            return 1
+        },
+    }
+    let profile = std.json.decode<Profile>(text) catch {
+        std.json.Bad { at, field, expected, .. } => {
+            let key = field ?? "profile"
+            std.sys.Stdio.eprintln("Invalid JSON at byte $at ($key): expected $expected. See examples/paul-graham.json.")
+            return 1
+        }
+    }
+    let errors = check_profile(profile)
+    for message in errors {
+        std.sys.Stdio.eprintln(message)
+    }
+    if !errors.is_empty() {
+        return 1
+    }
+    if generate {
+        let template = std.sys.Fs.read_text("companion.md") ?? ""
+        if template.trim().is_empty() {
+            std.sys.Stdio.eprintln("Run --render from the distill validator directory containing companion.md")
+            return 2
+        }
+        std.sys.Stdio.write_out(render(args[1], profile.thinker, template))?
+        return 0
+    }
+    std.sys.Stdio.write_out("Profile structure OK. Review English prose and evidence separately.\n")?
+    0
+}

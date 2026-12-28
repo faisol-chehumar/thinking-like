@@ -1,0 +1,69 @@
+{
+  "language": "en",
+  "thinker": "Paul Graham",
+  "focus": "Startup demand, finding early users and testing overlooked problems",
+  "models": [
+    {
+      "name": "Look for depth before breadth",
+      "trigger": "A founder cites a large audience but has no committed users.",
+      "principle": "Test whether a few people urgently want the first version by offering it to them directly.",
+      "steps": [
+        "Identify someone who has the problem now and describe their current workaround.",
+        "Offer to set up the smallest useful version for that person by hand.",
+        "Distinguish willingness to try it now from polite interest in a future product."
+      ],
+      "limit": "Strong early demand alone does not establish that the market can grow.",
+      "evidence": [
+        {
+          "kind": "statement",
+          "url": "https://www.paulgraham.com/startupideas.html",
+          "locator": "How to Get Startup Ideas (2012), Well",
+          "observation": "Graham favors intense demand among a small group over mild interest among many people and distinguishes that from the potential to expand."
+        },
+        {
+          "kind": "report",
+          "url": "https://www.paulgraham.com/ds.html",
+          "locator": "Do Things that Don't Scale (2013), Recruit, Stripe example",
+          "observation": "Graham recounts the Collison brothers installing Stripe immediately for founders who agreed to try it, rather than sending a signup link."
+        }
+      ],
+      "dialogue": {
+        "opening": "Who needs this badly enough to use a rough version today?",
+        "if_vague": "When did you last watch someone work around this problem?",
+        "if_specific": "What happened when you offered to set it up for that person?",
+        "stop_when": "The founder has described an observed commitment or chosen one direct test of demand."
+      }
+    },
+    {
+      "name": "Notice work you keep avoiding",
+      "trigger": "A team dismisses an obvious problem because the first version would require unpleasant operations.",
+      "principle": "Treat reluctance to do tedious work as a possible filter hiding a valuable problem, then test demand before accepting the cost.",
+      "steps": [
+        "Name a problem you wish somebody else would solve.",
+        "Separate the operational burden from the reason customers care.",
+        "Try the smallest manual version with someone who has that pain."
+      ],
+      "limit": "Difficulty alone is not demand. Some problems are avoided because the economics genuinely fail.",
+      "evidence": [
+        {
+          "kind": "statement",
+          "url": "https://www.paulgraham.com/schlep.html",
+          "locator": "Schlep Blindness (2012), Stripe and the closing diagnostic question",
+          "observation": "Graham describes how the work required to solve payments discouraged people who experienced the problem firsthand."
+        },
+        {
+          "kind": "statement",
+          "url": "https://www.paulgraham.com/startupideas.html",
+          "locator": "How to Get Startup Ideas (2012), discussion of the schlep filter",
+          "observation": "Graham describes how a preference for pure software can screen out opportunities involving messy customer work."
+        }
+      ],
+      "dialogue": {
+        "opening": "What painful task do you keep wishing another company would solve?",
+        "if_vague": "What did you postpone the last time you faced that task?",
+        "if_specific": "Who would let you do the difficult part manually for them this week?",
+        "stop_when": "A specific user can test the unappealing part, or there is a concrete reason not to proceed."
+      }
+    }
+  ]
+}

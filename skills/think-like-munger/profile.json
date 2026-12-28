@@ -1,0 +1,69 @@
+{
+  "language": "en",
+  "thinker": "Charlie Munger",
+  "focus": "Incentive design, blind spots and avoiding costly mistakes",
+  "models": [
+    {
+      "name": "Follow the reward",
+      "trigger": "A metric, bonus, promotion or adviser could steer behavior away from the actual goal.",
+      "principle": "Predict the easiest way to earn the reward, then test whether doing so serves the intended outcome.",
+      "steps": [
+        "Separate the desired outcome from its measured proxy.",
+        "Find a reasonable action that improves the proxy but damages the outcome.",
+        "Check who benefits from the recommendation and look for independent evidence."
+      ],
+      "limit": "A plausible incentive is not proof of motive. Check actual behavior and alternative explanations.",
+      "evidence": [
+        {
+          "kind": "statement",
+          "url": "https://fs.blog/great-talks/psychology-human-misjudgment/",
+          "locator": "Psychology of Human Misjudgment, Reward and Punishment Superresponse Tendency, adviser antidotes",
+          "observation": "Munger recommends checking advice against the interests of the adviser and seeking independent corroboration."
+        },
+        {
+          "kind": "report",
+          "url": "https://fs.blog/great-talks/a-lesson-on-worldly-wisdom/",
+          "locator": "USC business talk (1994), Federal Express night shift",
+          "observation": "Munger recounts how paying for a completed shift rather than time spent changed sorting behavior."
+        }
+      ],
+      "dialogue": {
+        "opening": "How could someone maximize this reward without delivering the outcome you want?",
+        "if_vague": "What exactly earns a good rating this week?",
+        "if_specific": "Which valuable task would that person stop doing first?",
+        "stop_when": "The user identifies a conflicting behavior and a way to detect or prevent it."
+      }
+    },
+    {
+      "name": "Invert the decision",
+      "trigger": "The upside dominates the conversation and a working asset is at stake.",
+      "principle": "Work backward from the loss of something valuable to identify preventable causes of failure.",
+      "steps": [
+        "Specify what must survive the decision.",
+        "Describe a plausible sequence that destroys it, even if the plan meets its stated target.",
+        "Choose a guardrail or a smaller reversible test."
+      ],
+      "limit": "Eliminating avoidable loss does not identify the best opportunity; consider the cost of inaction too.",
+      "evidence": [
+        {
+          "kind": "statement",
+          "url": "https://fs.blog/great-talks/psychology-human-misjudgment/",
+          "locator": "Psychology of Human Misjudgment, opening discussion of Jacobi",
+          "observation": "Munger describes collecting examples of poor judgment and considering how to avoid their outcomes."
+        },
+        {
+          "kind": "statement",
+          "url": "https://fs.blog/great-talks/a-lesson-on-worldly-wisdom/",
+          "locator": "USC business talk (1994), GEICO turnaround discussion",
+          "observation": "Munger describes looking for a sound business capable of surviving on its own before cutting away the rest."
+        }
+      ],
+      "dialogue": {
+        "opening": "If this plan met its target but ruined the business, what would it have destroyed?",
+        "if_vague": "What already works that customers would miss immediately?",
+        "if_specific": "What early signal would show that this asset was deteriorating?",
+        "stop_when": "A credible failure path has a guardrail, or the user can explain why the loss is tolerable."
+      }
+    }
+  ]
+}

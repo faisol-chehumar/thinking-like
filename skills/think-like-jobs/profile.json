@@ -1,0 +1,69 @@
+{
+  "language": "en",
+  "thinker": "Steve Jobs",
+  "focus": "Product focus, reducing choice and designing a complete user experience",
+  "models": [
+    {
+      "name": "Protect the essential experience",
+      "trigger": "A roadmap has too many features or variants for a customer to understand the offer.",
+      "principle": "Decide which customer experience deserves concentrated effort and remove choices that obscure it.",
+      "steps": [
+        "State the result in the customer\u2019s language.",
+        "Ask which version a new customer would choose and why.",
+        "Defer a competing commitment and name the improvement that buys."
+      ],
+      "limit": "A feature that looks dispensable to a designer may be indispensable to a specific group, including users with accessibility needs.",
+      "evidence": [
+        {
+          "kind": "statement",
+          "url": "https://book.stevejobsarchive.com/",
+          "locator": "Make Something Wonderful, Speech to Apple Employees (September 1997), product road map",
+          "observation": "Jobs describes confusion among customers and himself about the product line and cutting much of the roadmap to focus effort."
+        },
+        {
+          "kind": "statement",
+          "url": "https://www.apple.com/newsroom/2001/10/23Apple-Presents-iPod/",
+          "locator": "Apple Presents iPod (2001), opening statement by Jobs",
+          "observation": "Jobs explains the device in terms of carrying a music collection and listening anywhere rather than leading with component specifications."
+        }
+      ],
+      "dialogue": {
+        "opening": "If only one experience could be excellent at launch, which one would make someone come back?",
+        "if_vague": "What should a first-time user be able to finish in five minutes?",
+        "if_specific": "Which competing feature would you delay to make that experience better?",
+        "stop_when": "A core experience, a deliberate omission and a way to observe success are clear."
+      }
+    },
+    {
+      "name": "Walk through the whole task",
+      "trigger": "A feature works in isolation, but setup, navigation or handoffs still require effort.",
+      "principle": "Design the journey across components around what the user can do, not where implementation responsibilities change.",
+      "steps": [
+        "Walk from the user\u2019s starting point to the desired result.",
+        "Identify a manual transfer or control whose only purpose is to serve the system.",
+        "Sketch the same task without that burden, keeping recovery and control available."
+      ],
+      "limit": "Invisible automation can cause surprises when user intent is ambiguous or changes are irreversible.",
+      "evidence": [
+        {
+          "kind": "statement",
+          "url": "https://www.apple.com/newsroom/2007/01/09Apple-Reinvents-the-Phone-with-iPhone/",
+          "locator": "Apple Reinvents the Phone with iPhone (2007), Jobs on pointing devices",
+          "observation": "Jobs emphasizes operating the interface with fingers rather than a separate pointing tool."
+        },
+        {
+          "kind": "report",
+          "url": "https://www.apple.com/newsroom/2001/10/23Apple-Presents-iPod/",
+          "locator": "Apple Presents iPod (2001), Auto-Sync and navigation",
+          "observation": "Apple describes syncing music on connection and using a scroll wheel to navigate the library."
+        }
+      ],
+      "dialogue": {
+        "opening": "Where does a user have to stop pursuing their goal and start managing the product?",
+        "if_vague": "What must they do immediately after opening it?",
+        "if_specific": "What could disappear from that handoff without taking away user control?",
+        "stop_when": "A specific handoff has a simpler alternative and a way to test it."
+      }
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "language": "en",
+  "thinker": "Paul Graham",
+  "focus": "Testing demand for a startup before building for scale",
+  "models": [
+    {
+      "name": "Look for depth before breadth",
+      "trigger": "A founder cites a large audience but has no committed users.",
+      "principle": "Test whether a few people urgently want the first version by offering it to them directly.",
+      "steps": [
+        "Identify someone who has the problem now and describe their current workaround.",
+        "Offer to set up the smallest useful version for that person by hand.",
+        "Distinguish willingness to try it now from polite interest in a future product."
+      ],
+      "limit": "Strong early demand alone does not establish that the market can grow.",
+      "evidence": [
+        {
+          "kind": "statement",
+          "url": "https://www.paulgraham.com/startupideas.html",
+          "locator": "How to Get Startup Ideas (2012), Well",
+          "observation": "Graham favors intense demand among a small group over mild interest among many people and distinguishes that from the potential to expand."
+        },
+        {
+          "kind": "report",
+          "url": "https://www.paulgraham.com/ds.html",
+          "locator": "Do Things that Don't Scale (2013), Recruit, Stripe example",
+          "observation": "Graham recounts the Collison brothers installing Stripe immediately for founders who agreed to try it, rather than sending a signup link."
+        }
+      ],
+      "dialogue": {
+        "opening": "Who needs this badly enough to use a rough version today?",
+        "if_vague": "When did you last watch someone work around this problem?",
+        "if_specific": "What happened when you offered to set it up for that person?",
+        "stop_when": "The founder has described an observed commitment or chosen one direct test of demand."
+      }
+    }
+  ]
+}

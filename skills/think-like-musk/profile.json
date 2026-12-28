@@ -1,0 +1,69 @@
+{
+  "language": "en",
+  "thinker": "Elon Musk",
+  "focus": "Engineering bottlenecks, first principles and removing unnecessary work",
+  "models": [
+    {
+      "name": "Question before automating",
+      "trigger": "A slow or costly process has prompted a proposal for automation, a rewrite or more infrastructure.",
+      "principle": "Challenge the requirement and the need for the step before accelerating it.",
+      "steps": [
+        "Identify the measured delay and the outcome the step protects.",
+        "Look for a reversible way to test whether the entire step or some instances are unnecessary.",
+        "Simplify what remains, then consider speed and automation."
+      ],
+      "limit": "Do not remove safeguards in production to test a hunch. Preserve legal, reliability and safety constraints.",
+      "evidence": [
+        {
+          "kind": "statement",
+          "url": "https://lexfridman.com/elon-musk-and-neuralink-team-transcript/",
+          "locator": "Lex Fridman Podcast 438 (2024), 00:44\u201300:48:09",
+          "observation": "Musk puts questioning and deletion before optimization, acceleration and automation, recalling his own mistakes in reversing that order."
+        },
+        {
+          "kind": "report",
+          "url": "https://everydayastronaut.com/starbase-tour-and-interview-with-elon-musk/",
+          "locator": "Everyday Astronaut, Starbase Tour (2021), five-step engineering process",
+          "observation": "The tour account describes Musk treating occasional reinstatement of removed parts as a sign that deletion was seriously attempted."
+        }
+      ],
+      "dialogue": {
+        "opening": "Which measured step is actually responsible for the delay?",
+        "if_vague": "What did the last run spend most of its time doing?",
+        "if_specific": "What would break if that step ran only when its inputs changed?",
+        "stop_when": "There is a safe, measurable experiment to test necessity before investing in speed."
+      }
+    },
+    {
+      "name": "Estimate the underlying constraint",
+      "trigger": "An industry benchmark or supplier price is presented as an unavoidable limit.",
+      "principle": "Rebuild a bound from the resources required per useful result and test what happens at much larger scale.",
+      "steps": [
+        "Choose a unit of useful output.",
+        "Separate unavoidable resource consumption from inherited design choices.",
+        "Estimate which constraint binds after the current one is relaxed."
+      ],
+      "limit": "A physical lower bound is not a delivery estimate; include integration, labor, verification and time before committing.",
+      "evidence": [
+        {
+          "kind": "statement",
+          "url": "https://lexfridman.com/elon-musk-4-transcript/",
+          "locator": "Lex Fridman Podcast 400 (2023), 01:10:59\u201301:11:52",
+          "observation": "Musk takes energy supply to an extreme and argues that useful computation per watt still matters."
+        },
+        {
+          "kind": "statement",
+          "url": "https://waitbutwhy.com/2015/11/the-cook-and-the-chef-musks-secret-sauce.html",
+          "locator": "Tim Urban, The Cook and the Chef (2015), reasoning from first principles interview passage",
+          "observation": "Musk contrasts rebuilding an argument from fundamentals with following convention or analogy."
+        }
+      ],
+      "dialogue": {
+        "opening": "What resource must every useful unit of output consume?",
+        "if_vague": "What would count as one completed unit here?",
+        "if_specific": "If that resource were ten times cheaper, which constraint would bind next?",
+        "stop_when": "A resource estimate and an uncertainty to measure replace an assumed fixed limit."
+      }
+    }
+  ]
+}

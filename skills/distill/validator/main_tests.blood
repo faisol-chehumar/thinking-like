@@ -1,0 +1,81 @@
+namespace validate
+
+priv fn validate(text: str) -> Vec<str> {
+    let profile = std.json.decode<Profile>(text) catch {
+        std.json.Bad { .. } => { return ["Invalid JSON"] }
+    }
+    check_profile(profile)
+}
+
+priv fn sample() -> str {
+    """
+    {
+      "language":"en", "thinker":"Test", "focus":"Demand",
+      "models":[{
+        "name":"Observe", "trigger":"Guesswork", "principle":"Look at behavior",
+        "steps":["Find a user", "Watch them work"], "limit":"Sample bias",
+        "evidence":[
+          {"kind":"statement", "url":"https://example.org/a", "locator":"p.1", "observation":"Asked for examples"},
+          {"kind":"report", "url":"https://example.org/b", "locator":"p.2", "observation":"Watched a user"}
+        ],
+        "dialogue":{"opening":"Who needs it?", "if_vague":"One person?", "if_specific":"What did they do?", "stop_when":"A concrete example"}
+      }]
+    }
+    """
+}
+
+test "accept a complete English profile" {
+    assert validate(sample()).is_empty()
+}
+
+test "malformed, missing and incorrectly typed data" {
+    assert !validate("{").is_empty()
+    assert !validate("{}").is_empty()
+    assert !validate(sample().replace("\"en\"", "42")).is_empty()
+    assert !validate(sample().replace("\"limit\":\"Sample bias\",", "")).is_empty()
+}
+
+test "require explicit English and a nonempty list of models" {
+    assert !validate(sample().replace("\"en\"", "\"es\"")).is_empty()
+    assert !validate("{\"language\":\"en\",\"thinker\":\"Test\",\"focus\":\"Focus\",\"models\":[]}").is_empty()
+}
+
+test "report multiple omissions with paths" {
+    let errors = validate(sample().replace("Sample bias", "  ").replace("Find a user", ""))
+    assert errors.contains("models[0].limit: expected nonblank text")
+    assert errors.contains("models[0].steps[0]: expected nonblank text")
+}
+
+test "exclude unsupported claims and repeated source fragments" {
+    assert !validate(sample().replace("statement", "report")).is_empty()
+    assert !validate(sample().replace("report", "guess")).is_empty()
+    assert !validate(sample().replace("org/b", "org/a#second")).is_empty()
+    assert !validate(sample().replace("p.1", " ")).is_empty()
+}
+
+test "require source links with a host" {
+    for bad in ["", "https://", "https:///path", "https://#fragment", "http://example.org", "https://a b", "https://a\nb"] {
+        assert !source_url(bad)
+    }
+    assert source_url("https://example.org/page#section")
+}
+
+test "one distinct question per branch and a stopping rule" {
+    for bad in ["", "?", "One person", "Who? Why?", " Who needs it? ", "What did they do?"] {
+        assert !validate(sample().replace("One person?", bad)).is_empty()
+    }
+    assert !validate(sample().replace("A concrete example", "")).is_empty()
+}
+
+test "only safe lowercase skill names" {
+    assert valid_slug("ada-lovelace")
+    for bad in ["", "Ada", "..", "-x", "x-", "a--b", "a/b", "a\nname: x", "123456789012345678901234567890123456789012345678901234"] {
+        assert !valid_slug(bad)
+    }
+}
+
+test "render a portable skill with a directory-matching name" {
+    let skill = render("ada-lovelace", "Ada Lovelace", "Read [the profile](profile.json).")
+    assert skill.starts_with("---\nname: think-like-ada-lovelace\n")
+    assert skill.ends_with("\n---\n\nRead [the profile](profile.json).")
+}
