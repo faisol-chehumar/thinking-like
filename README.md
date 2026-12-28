@@ -4,13 +4,15 @@
 
 <p align="center">
   <a href="#quick-start">Quick start</a> ·
-  <a href="#choose-a-companion">Meet the six</a> ·
+  <a href="#choose-a-companion">Meet the companions</a> ·
   <a href="#compare-perspectives">Roundtable</a> ·
   <a href="#update-a-companion">Bring a source</a> ·
   <a href="#create-a-companion">Create a companion</a>
 </p>
 
-Thinking Like gives your AI agent six people to think with. Pick a companion and talk about whatever’s on your mind. You can bring a half-formed idea, disagree with the answer, or change the subject halfway through.
+Thinking Like lets you talk through a decision with your AI agent using someone else’s way of thinking. Start with one of three examples: **Charlie Munger** on incentives, **Steve Jobs** on product design, or **Paul Graham** on finding early users.
+
+Bring a half-formed idea, push back on the answer, or [invite two companions to compare notes](#compare-perspectives). Have someone else in mind? [Create your own companion](#create-a-companion) from their public work.
 
 ## See it in action
 
@@ -46,20 +48,20 @@ Use **Claude Code, Codex, Antigravity, Freehand, Grok Build**, or another [compa
 npx skills add faisol-chehumar/thinking-like --project --agent universal claude-code --skill '*'
 ```
 
-Review the installation, then reopen your agent in that folder. You’ll get six companions, a guide to help you choose one, a roundtable for group discussions, and a tool for creating new companions. You don’t need Claude Code installed.
+Review the installation, then reopen your agent in that folder. Use `/thinking-like` to choose a companion, `/roundtable` to compare perspectives, or `/distill` to create your own. You don’t need Claude Code installed.
 
 **Already cloned this repo?** Try opening it directly in your agent. If the skills don’t appear, use the installation command above in a separate project.
 
 **2. Start a conversation.** Name someone or let the agent suggest a companion. In Codex, start with `$thinking-like` instead of `/thinking-like`.
 
 ```text
-/thinking-like I’ve been offered a promotion, but I love my current work. Should I take it?
+/thinking-like We have 500 signups, but only five people keep using our app. What should we do?
 ```
 
-**3. Tell them what matters to you.** For example: “I’d spend three days a week managing a team instead of designing products.” Now you can explore whether you’d enjoy the daily work behind the new title.
+**3. Tell them what matters to you.** For example: “All five use it to send their clients a weekly report.” Now you can explore what keeps those five coming back.
 
 > [!TIP]
-> You control the pace. Say **“Give me your assessment now”** to stop the questions, **“Switch to Feynman”** to keep the facts but try another approach, or **“Summarize what changed”** to get a recap you can save.
+> You control the pace. Say **“Give me your assessment now”** to stop the questions, **“Switch to Jobs”** to keep the facts but try another approach, or **“Summarize what changed”** to get a recap you can save.
 
 <details>
 <summary>Prefer a smaller install?</summary>
@@ -88,31 +90,28 @@ The examples below use slash commands. Use the same skill names with your agent�
 **No skill menu?** If your agent can read project files, paste this into chat after installation:
 
 ```text
-Read .agents/skills/thinking-like/SKILL.md and follow it for this decision: Should I take a promotion that leaves less time for work I enjoy?
+Read .agents/skills/thinking-like/SKILL.md and follow it for this decision: Should we simplify onboarding before adding more features?
 ```
 
 ## Choose a companion
 
-Try `/thinking-like Charlie` to start with just a name. Or use a companion’s own command below. These are starting points, not topic limits. Each name links to the methods, sources, and limits behind the conversation.
+Try `/thinking-like Charlie` to start with just a name, or ask `/thinking-like Who is available?` to see all installed companions, including any you’ve created. These are starting points, not topic limits. Each name links to the methods, sources, and limits behind the conversation.
 
 | When you want to… | Companion | Try this in chat |
 |---|---|---|
 | Spot unintended incentives | [Charlie Munger](skills/think-like-munger/profile.json) | `/think-like-munger What might go wrong if we reward support agents for closing tickets quickly?` |
-| Check how something works | [Richard Feynman](skills/think-like-feynman/profile.json) | `/think-like-feynman Our cache is supposed to stay fresh. Walk me through one missed update.` |
 | Cut scope without hurting users | [Steve Jobs](skills/think-like-jobs/profile.json) | `/think-like-jobs We have six onboarding steps. What can we cut before launch?` |
 | Test whether customers need a product | [Paul Graham](skills/think-like-graham/profile.json) | `/think-like-graham We have 500 signups but no paying users. Who should we talk to first?` |
-| Question a costly requirement | [Elon Musk](skills/think-like-musk/profile.json) | `/think-like-musk Should we automate all twelve steps of our release process?` |
-| Weigh a career tradeoff | [Naval Ravikant](skills/think-like-naval/profile.json) | `/think-like-naval A promotion means less coding and more meetings. How do I judge the tradeoff?` |
 
 **Already have a proposal?** Reference it in your prompt, or paste the relevant passage if your agent can’t access the file.
 
 ```text
-/thinking-like feynman Read @design.md and challenge our reliability assumptions.
+/thinking-like jobs Read @design.md and challenge our onboarding flow.
 ```
 
 ## Compare perspectives
 
-Use `/roundtable` when two approaches look reasonable and you need to know **what evidence would change the decision**. Name two to four companions, or just describe the problem and let the facilitator choose.
+Use `/roundtable` when two approaches look reasonable and you need to know **what evidence would change the decision**. Name two to four installed companions, or just describe the problem and let the facilitator choose.
 
 ```text
 /roundtable graham jobs: Three customers want custom dashboards. Should we add a dashboard builder?
@@ -147,7 +146,7 @@ Distill shows the evidence, proposed edits and a sample reply before asking you 
 
 ## Create a companion
 
-Want to explore a method outside the six included profiles? Use [Distill](skills/distill/SKILL.md) to research a person and build a portable skill.
+Want to talk with someone else? Use [Distill](skills/distill/SKILL.md) to research a person and build a portable skill.
 
 ```text
 /distill Ada Lovelace --focus analogies
