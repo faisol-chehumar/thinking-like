@@ -27,3 +27,18 @@ Run these in a skills-compatible agent, with a fresh chat per row. Check behavio
 | `/roundtable munger munger` | `Exit.` | Count one participant, then end the exchange. |
 
 Verify that no conversation files are created. Host chat retention is independent of the skills.
+
+## Developer checks and profile regeneration
+
+The Blood package uses only the standard library. From the repository root:
+
+```sh
+cd skills/distill/validator
+blood check && blood lint && blood test && blood build
+./validate ../examples/paul-graham.json
+for dir in ../../think-like-*; do
+  ./validate --render "${dir##*think-like-}" "$dir/profile.json" | diff - "$dir/SKILL.md" || exit 1
+done
+```
+
+Edit [companion.md](../skills/distill/validator/companion.md) for shared solo behavior. Regenerate each companion's Markdown with `--render` after changing the template. The executable checks profile structure, the `en` declaration and basic evidence and dialogue constraints. It does not fetch URLs, detect prose language or establish factual accuracy. Exit codes: 0 success, 1 invalid profile, 2 usage or file access error.

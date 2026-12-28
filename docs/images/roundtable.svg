@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="362" viewBox="0 0 840 362" role="img" aria-labelledby="title desc">
+  <title id="title">Two perspectives on a dashboard builder</title>
+  <desc id="desc">Graham looks for evidence of demand. Jobs looks for a simpler solution. Comparing each customer’s most recent report helps test both ideas.</desc>
+  <rect width="840" height="362" rx="20" fill="#142238"/>
+  <g fill="none" stroke="#99aecb" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M420 58v5q0 14-14 14H230q-16 0-16 16m206-30q0 14 14 14h176q16 0 16 16"/>
+    <path d="M214 224q0 20 20 20h372q20 0 20-20m-206 20v21m-7-7 7 7 7-7"/>
+  </g>
+  <rect x="24" y="92" width="380" height="132" rx="16" fill="#84e1cb"/>
+  <rect x="436" y="92" width="380" height="132" rx="16" fill="#c3b3ff"/>
+  <rect x="94" y="274" width="652" height="66" rx="16" fill="#ffca80"/>
+  <g font-family="Arial, sans-serif" text-anchor="middle" fill="#142238">
+    <text x="420" y="44" font-size="26" font-weight="bold" fill="#f5f8ff">Do customers need a dashboard builder?</text>
+    <g font-size="22" font-weight="bold">
+      <text x="214" y="131">Graham · Demand</text>
+      <text x="626" y="131">Jobs · Focus</text>
+    </g>
+    <g font-size="21">
+      <text x="214" y="167">Do customers already spend<tspan x="214" dy="27">time making their own reports?</tspan></text>
+      <text x="626" y="167">Could one simple view<tspan x="626" dy="27">meet all three customers’ needs?</tspan></text>
+    </g>
+    <text x="420" y="315" font-size="22" font-weight="bold">Compare the last report each customer made.</text>
+  </g>
+</svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="248" viewBox="0 0 840 248" role="img" aria-labelledby="title desc">
+  <title id="title">From a decision to a small experiment</title>
+  <desc id="desc">Start with a promotion offer. Ask what the new job would be like each day. Try leading one project before deciding.</desc>
+  <defs>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="1" fill="#d8e6ff" opacity=".13"/>
+    </pattern>
+  </defs>
+  <rect width="840" height="248" rx="20" fill="#142238"/>
+  <rect width="840" height="126" rx="20" fill="url(#dots)"/>
+  <g fill="none" stroke="#98abc9" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5">
+    <path d="M204 75 Q280 30 356 75 M484 75 Q560 120 636 75" stroke-dasharray="2 8"/>
+    <path d="m342 77 14-2-5-13 M622 73l14 2-5 13"/>
+  </g>
+  <circle cx="140" cy="74" r="48" fill="#84e1cb"/>
+  <circle cx="420" cy="74" r="48" fill="#c3b3ff"/>
+  <circle cx="700" cy="74" r="48" fill="#ffca80"/>
+  <g stroke="#142238" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M123 52h34q10 0 10 10v19q0 10-10 10h-16l-15 11V91h-3q-10 0-10-10V62q0-10 10-10Z" fill="#f9fffc"/>
+    <path d="M126 66h28m-28 11h17"/>
+    <path d="m429 83 17 17" stroke-width="7"/>
+    <circle cx="413" cy="67" r="21" fill="#faf8ff"/>
+    <path d="M403 67h20m-10-10v20"/>
+    <circle cx="413" cy="67" r="5" fill="#c3b3ff"/>
+    <path d="M673 97h54m-43 0V48m0 5c14-11 26 10 42-1v24c-16 11-28-10-42 1Z" fill="#fff9ec"/>
+  </g>
+  <g font-family="Arial, sans-serif" text-anchor="middle">
+    <g font-size="22" font-weight="bold">
+      <text x="140" y="157" fill="#84e1cb">Bring a decision</text>
+      <text x="420" y="157" fill="#c3b3ff">Look closer</text>
+      <text x="700" y="157" fill="#ffca80">Try a small step</text>
+    </g>
+    <g font-size="20" fill="#f5f8ff">
+      <text x="140" y="192">Should I take<tspan x="140" dy="25">the promotion?</tspan></text>
+      <text x="420" y="192">Would I enjoy<tspan x="420" dy="25">the day-to-day work?</tspan></text>
+      <text x="700" y="192">Lead one project<tspan x="700" dy="25">before deciding.</tspan></text>
+    </g>
+  </g>
+</svg>

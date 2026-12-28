@@ -12,6 +12,8 @@
 
 Thinking Like turns your AI agent into a thinking partner. Bring a decision you’re facing, and it will ask one question at a time to help you spot assumptions, weigh tradeoffs, and decide what to try next.
 
+![Should I take the promotion? Explore whether you would enjoy the daily work, then try leading one project before deciding.](docs/images/how-it-works.svg)
+
 > **A note from the creator**
 >
 > Thinking Like is my first public AI skill project. I’m sharing it because I want anyone with a decision to make to have a place to think it through. You don’t need to know any of the thinkers here. Just bring a question that matters to you.
@@ -22,7 +24,7 @@ Thinking Like turns your AI agent into a thinking partner. Bring a decision you�
 
 A *skill* is a set of instructions your AI agent can follow. This collection includes six *companions*, each based on how a different person approached problems in their public work. The skills borrow their methods without trying to imitate their voices.
 
-Start with `/thinking-like` and describe your situation in plain English. Your agent will suggest a companion, ask about the details that matter, and help you find a practical next step. You can also [choose a companion](#choose-a-companion) or [compare perspectives](#compare-perspectives).
+Start with `/thinking-like` and describe your situation in your own words. Your agent will suggest a companion, ask about the details that matter, and help you find a practical next step. You can also [choose a companion](#choose-a-companion) or [compare perspectives](#compare-perspectives).
 
 ## See it in action
 
@@ -46,7 +48,7 @@ This example illustrates the method. It isn’t a quotation. Ask **“Show me th
 
 ## Quick start
 
-Use **Claude Code, Codex, Antigravity, Freehand, Grok Build**, or another [compatible agent](#agent-compatibility) with local file access. Discussions work in English and require no additional server, database, compiler, or API key.
+Use **Claude Code, Codex, Antigravity, Freehand, Grok Build**, or another [compatible agent](#agent-compatibility) with local file access.
 
 **1. Install in your project.** With [Node.js](https://nodejs.org/) installed, open a terminal in your project folder and run:
 
@@ -54,9 +56,9 @@ Use **Claude Code, Codex, Antigravity, Freehand, Grok Build**, or another [compa
 npx skills add faisol-chehumar/thinking-like --project --agent universal claude-code --skill '*'
 ```
 
-Review the install, then reopen your agent in that folder. This installs all nine skills (six companions, a selector, a roundtable, and a companion creator) in `.agents/skills/` and makes them available in `.claude/skills/` too. You don’t need Claude Code installed.
+Review the installation, then reopen your agent in that folder. You’ll get six companions, a guide to help you choose one, a roundtable for group discussions, and a tool for creating new companions. You don’t need Claude Code installed.
 
-**Already cloned this repo?** Open it directly in your agent. Both skill folders are linked in the checkout. No Node.js or installation step needed if your checkout preserves symbolic links.
+**Already cloned this repo?** Try opening it directly in your agent. If the skills don’t appear, use the installation command above in a separate project.
 
 **2. Bring a decision to chat.** Include what you’re considering and why. In Codex, start with `$thinking-like` instead of `/thinking-like`.
 
@@ -78,8 +80,6 @@ Run `npx skills add faisol-chehumar/thinking-like` to choose agents and skills i
 - **Automatic selection:** Install [thinking-like](skills/thinking-like/SKILL.md) alongside one or more companions.
 - **Group discussion:** Install [roundtable](skills/roundtable/SKILL.md) alongside at least two companions.
 
-Keep the installed skill directories together so they can find each other. Each companion needs only its own `SKILL.md` and `profile.json`.
-
 </details>
 
 ## Agent compatibility
@@ -88,12 +88,12 @@ The examples below use slash commands. Use the same skill names with your agent�
 
 | Agent | How to start |
 |---|---|
-| [Claude Code](https://code.claude.com/docs/en/skills) | Type `/thinking-like` in the project. Claude Code reads `.claude/skills/`. |
+| [Claude Code](https://code.claude.com/docs/en/skills) | Type `/thinking-like` in the project. |
 | [Codex](https://developers.openai.com/codex/skills/) | Type `$thinking-like`, `$roundtable`, or `$think-like-jobs`. Use `/skills` to browse. |
 | [Antigravity and Antigravity CLI](https://antigravity.google/docs/skills) | Type `/thinking-like` in the prompt box or interactive terminal. |
 | Freehand | In a project you trust, run `freehand skills` in your terminal to verify discovery. Then use `/thinking-like` in chat. Freehand skips project skills in untrusted folders. |
 | [Grok Build](https://docs.grok.com/build/agents-window/skills) | Use `/thinking-like` in the Agents Window. The [Terminal UI](https://docs.grok.com/build/features/skills-plugins-marketplaces) can read the Claude Code links from the quick start. |
-| Cursor, Gemini CLI, GitHub Copilot, OpenCode, and Windsurf | These [installer targets](https://github.com/vercel-labs/skills/blob/main/docs/agents.md) share `.agents/skills/`. Select `thinking-like` in your agent’s skill menu if available. |
+| Cursor, Gemini CLI, GitHub Copilot, OpenCode, and Windsurf | Select `thinking-like` in your agent’s skill menu if available. |
 
 **No skill menu?** If your agent can read project files, paste this into chat after installation:
 
@@ -128,10 +128,11 @@ Use `/roundtable` when two approaches look reasonable and you need to know **wha
 /roundtable graham jobs: Three customers want custom dashboards. Should we add a dashboard builder?
 ```
 
-- **Graham · Demand:** Are customers already spending time building their own reports?
-- **Jobs · Focus:** Could one well-designed view meet all three customers’ needs?
+![Graham checks for demand and Jobs looks for a simpler solution. Both lead to the same next step: compare each customer’s last report.](docs/images/roundtable.svg)
 
-The facilitator asks one question at a time, starting with something like **“Can you show me the last report each customer built?”** If all three reports look alike, you could test a single shared view before building a customizable tool.
+The facilitator asks one question at a time. In this example, the most useful question might be **“Can you show me the last report each customer built?”**
+
+If all three reports look alike, try a single shared view first. If each customer spends hours combining different data, test a customizable prototype with them.
 
 Ask for a summary to get a recommendation, what’s still in dispute, and what evidence would change the decision.
 
@@ -139,7 +140,6 @@ Ask for a summary to get a recommendation, what’s still in dispute, and what e
 
 - Discussions stay in the current chat. The skills don’t save conversations or remember decisions between chats. Your agent’s own retention settings still apply.
 - The profiles interpret public evidence. You can inspect the [case comparisons and conversation checks](evals/README.md) to see where each method helps and what it can’t establish.
-- The skills and source material are English-only. Translation and localization aren’t supported.
 
 ## Create a companion
 
@@ -149,26 +149,8 @@ Want to explore a method outside the six included profiles? Use [Distill](skills
 /distill Ada Lovelace --focus analogies
 ```
 
-Distill needs access to English sources, permission to write in the project, and [Blood 0.0.25](https://github.com/anomalyco/blood/releases/tag/v0.0.25). It checks the evidence, tests the profile against a separate case, and validates it before writing `SKILL.md` and `profile.json` to `.agents/skills/think-like-<slug>/`. If the evidence is insufficient, it asks for more material instead of publishing a profile.
-
-<details>
-<summary><strong>Developer checks and profile regeneration</strong></summary>
-
-The Blood package uses only the standard library. From the repository root:
-
-```sh
-cd skills/distill/validator
-blood check && blood lint && blood test && blood build
-./validate ../examples/paul-graham.json
-for dir in ../../think-like-*; do
-  ./validate --render "${dir##*think-like-}" "$dir/profile.json" | diff - "$dir/SKILL.md" || exit 1
-done
-```
-
-Edit [companion.md](skills/distill/validator/companion.md) for shared solo behavior. Regenerate each companion's Markdown with `--render` after changing the template. The executable checks profile structure, the `en` declaration and basic evidence and dialogue constraints. It does not fetch URLs, detect prose language or establish factual accuracy. Exit codes: 0 success, 1 invalid profile, 2 usage or file access error. See [case comparisons and conversation probes](evals/README.md) for qualitative checks.
-
-</details>
+Give Distill a name and an optional focus. It looks for examples of how that person approached problems and turns them into questions you can use in your own decisions. If it needs more evidence, it will ask you for sources.
 
 ## Credit
 
-[Huashu's Nuwa](https://github.com/alchaincyf/nuwa-skill) inspired the baseline comparison, evidence gathering and reserved-case evaluation. This is an independent English implementation. The named individuals do not endorse these skills.
+[Huashu’s Nuwa](https://github.com/alchaincyf/nuwa-skill) inspired this project. Thinking Like is independent and is not endorsed by the people featured here.
